@@ -9,7 +9,7 @@ INTERLIS 2.4;
 !! coordination level, after the SPM documentation (signs.xtf). The
 !! facilities are not reproduced.
 
-!! Every rule is drawn from 1:500000 and larger (MaxScaleDenominator): the presentation
+!! Every rule is drawn from 1:500000 and larger: the presentation
 !! definition shared by all sectoral plans shows PlanningMeasure objects only from that
 !! scale on (the scale ranges section of the sectoral plans presentation model).
 
@@ -17,10 +17,15 @@ MODEL Militaer_Symbology (en)
   AT "mailto:test@example.org"
   VERSION "2026-10-06" =
 
-  IMPORTS StandardSymbologyScale;
+  IMPORTS StandardSymbology;
   IMPORTS Militaer_Views;
 
-  SIGN BASKET Signs ~ StandardSymbologyScale.ScaledSigns
+  !! Display scale denominator, provided by the drawing system at run time
+  !! (reference manual 3.11 and 3.16): the rules below compare it in their WHERE.
+  PARAMETER
+    ScaleDenominator : 1 .. 1000000000;
+
+  SIGN BASKET Signs ~ StandardSymbology.StandardSigns
     OBJECTS OF SurfaceSign: AnlageperimeterFestsetzung, AnlageperimeterZwischenergebnis, AnlageperimeterVororientierung, HindernisbegrenzungFestsetzung, HindernisbegrenzungZwischenergebnis, LaermbelastungFestsetzung, KonsultationsbereichFestsetzung, Laerm60Festsetzung, Laerm60Zwischenergebnis, Laerm60Vororientierung, Laerm55Festsetzung, Laerm55Zwischenergebnis, Laerm55Vororientierung;
     OBJECTS OF SymbolSign: StandortfestlegungFestsetzung, StandortfestlegungZwischenergebnis, StandortfestlegungVororientierung;
 
@@ -30,122 +35,106 @@ MODEL Militaer_Symbology (en)
     GRAPHIC PlanningMeasure_Graphics
       BASED ON Militaer_Views.Views.planningmeasure_flaechen =
 
-      AnlageperimeterFestsetzungRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "32-M-2") AND (coord_id == 1) (
+      AnlageperimeterFestsetzungRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "32-M-2") AND (coord_id == 1) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {AnlageperimeterFestsetzung};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 2;
-          MaxScaleDenominator := 500000);
+          Priority := 2);
 
-      AnlageperimeterZwischenergebnisRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "32-M-2") AND (coord_id == 2) (
+      AnlageperimeterZwischenergebnisRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "32-M-2") AND (coord_id == 2) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {AnlageperimeterZwischenergebnis};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 3;
-          MaxScaleDenominator := 500000);
+          Priority := 3);
 
-      AnlageperimeterVororientierungRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "32-M-2") AND (coord_id == 3) (
+      AnlageperimeterVororientierungRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "32-M-2") AND (coord_id == 3) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {AnlageperimeterVororientierung};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 4;
-          MaxScaleDenominator := 500000);
+          Priority := 4);
 
-      HindernisbegrenzungFestsetzungRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "32-M-3") AND (coord_id == 1) (
+      HindernisbegrenzungFestsetzungRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "32-M-3") AND (coord_id == 1) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {HindernisbegrenzungFestsetzung};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 5;
-          MaxScaleDenominator := 500000);
+          Priority := 5);
 
-      HindernisbegrenzungZwischenergebnisRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "32-M-3") AND (coord_id == 2) (
+      HindernisbegrenzungZwischenergebnisRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "32-M-3") AND (coord_id == 2) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {HindernisbegrenzungZwischenergebnis};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 6;
-          MaxScaleDenominator := 500000);
+          Priority := 6);
 
-      LaermbelastungFestsetzungRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "32-M-4") AND (coord_id == 1) (
+      LaermbelastungFestsetzungRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "32-M-4") AND (coord_id == 1) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {LaermbelastungFestsetzung};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 7;
-          MaxScaleDenominator := 500000);
+          Priority := 7);
 
-      KonsultationsbereichFestsetzungRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "32-M-5") AND (coord_id == 1) (
+      KonsultationsbereichFestsetzungRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "32-M-5") AND (coord_id == 1) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {KonsultationsbereichFestsetzung};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 8;
-          MaxScaleDenominator := 500000);
+          Priority := 8);
 
-      Laerm60FestsetzungRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "32-M-41") AND (coord_id == 1) (
+      Laerm60FestsetzungRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "32-M-41") AND (coord_id == 1) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {Laerm60Festsetzung};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 9;
-          MaxScaleDenominator := 500000);
+          Priority := 9);
 
-      Laerm60ZwischenergebnisRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "32-M-41") AND (coord_id == 2) (
+      Laerm60ZwischenergebnisRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "32-M-41") AND (coord_id == 2) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {Laerm60Zwischenergebnis};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 10;
-          MaxScaleDenominator := 500000);
+          Priority := 10);
 
-      Laerm60VororientierungRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "32-M-41") AND (coord_id == 3) (
+      Laerm60VororientierungRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "32-M-41") AND (coord_id == 3) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {Laerm60Vororientierung};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 11;
-          MaxScaleDenominator := 500000);
+          Priority := 11);
 
-      Laerm55FestsetzungRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "32-M-42") AND (coord_id == 1) (
+      Laerm55FestsetzungRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "32-M-42") AND (coord_id == 1) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {Laerm55Festsetzung};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 12;
-          MaxScaleDenominator := 500000);
+          Priority := 12);
 
-      Laerm55ZwischenergebnisRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "32-M-42") AND (coord_id == 2) (
+      Laerm55ZwischenergebnisRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "32-M-42") AND (coord_id == 2) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {Laerm55Zwischenergebnis};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 13;
-          MaxScaleDenominator := 500000);
+          Priority := 13);
 
-      Laerm55VororientierungRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "32-M-42") AND (coord_id == 3) (
+      Laerm55VororientierungRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "32-M-42") AND (coord_id == 3) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {Laerm55Vororientierung};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 14;
-          MaxScaleDenominator := 500000);
+          Priority := 14);
 
     END PlanningMeasure_Graphics;
 
     GRAPHIC PlanningMeasure_Punkte_Graphics
       BASED ON Militaer_Views.Views.planningmeasure_punkte =
 
-      StandortfestlegungFestsetzungRule OF StandardSymbologyScale.ScaledSigns.SymbolSign:
-        WHERE (type_id == "32-M-1") AND (coord_id == 1) (
+      StandortfestlegungFestsetzungRule OF StandardSymbology.StandardSigns.SymbolSign:
+        WHERE (type_id == "32-M-1") AND (coord_id == 1) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {StandortfestlegungFestsetzung};
           Geometry := point -> Points -> Point;
-          Priority := 1;
-          MaxScaleDenominator := 500000);
+          Priority := 1);
 
-      StandortfestlegungZwischenergebnisRule OF StandardSymbologyScale.ScaledSigns.SymbolSign:
-        WHERE (type_id == "32-M-1") AND (coord_id == 2) (
+      StandortfestlegungZwischenergebnisRule OF StandardSymbology.StandardSigns.SymbolSign:
+        WHERE (type_id == "32-M-1") AND (coord_id == 2) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {StandortfestlegungZwischenergebnis};
           Geometry := point -> Points -> Point;
-          Priority := 2;
-          MaxScaleDenominator := 500000);
+          Priority := 2);
 
-      StandortfestlegungVororientierungRule OF StandardSymbologyScale.ScaledSigns.SymbolSign:
-        WHERE (type_id == "32-M-1") AND (coord_id == 3) (
+      StandortfestlegungVororientierungRule OF StandardSymbology.StandardSigns.SymbolSign:
+        WHERE (type_id == "32-M-1") AND (coord_id == 3) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {StandortfestlegungVororientierung};
           Geometry := point -> Points -> Point;
-          Priority := 3;
-          MaxScaleDenominator := 500000);
+          Priority := 3);
 
     END PlanningMeasure_Punkte_Graphics;
 
