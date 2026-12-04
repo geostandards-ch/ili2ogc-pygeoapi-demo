@@ -11,6 +11,7 @@ MODEL Uebertragungsleitungen_Views (en)
   AT "mailto:test@example.org"
   VERSION "2026-10-06" =
 
+  IMPORTS BaseModel_SectoralPlans_LV95_V1_4;
   IMPORTS TransmissionLinesSectoralPlan_V1_4;
 
   VIEW TOPIC Views EXTENDS TransmissionLinesSectoralPlan_V1_4.TransmissionLinesSectoralPlan =

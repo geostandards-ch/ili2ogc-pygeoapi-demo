@@ -14,6 +14,7 @@ MODEL Militaer_Views (en)
   AT "mailto:test@example.org"
   VERSION "2026-10-06" =
 
+  IMPORTS BaseModel_SectoralPlans_LV95_V1_4;
   IMPORTS SectoralPlanForMilitaryInfrastructure_LV95_V1_4;
 
   VIEW TOPIC Views EXTENDS SectoralPlanForMilitaryInfrastructure_LV95_V1_4.SectoralPlanForMilitaryInfrastructure_WithLatestModification =
