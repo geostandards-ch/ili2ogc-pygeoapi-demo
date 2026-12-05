@@ -11,7 +11,7 @@ INTERLIS 2.4;
 !! catalogue keys the WHERE clauses test are flattened by the VIEWs
 !! (type_id, coord_id).
 
-!! Every rule is drawn from 1:500000 and larger (MaxScaleDenominator): the presentation
+!! Every rule is drawn from 1:500000 and larger: the presentation
 !! definition shared by all sectoral plans shows PlanningMeasure objects only from that scale
 !! on (the scale ranges section of the sectoral plans presentation model).
 
@@ -19,10 +19,15 @@ MODEL Uebertragungsleitungen_Symbology (en)
   AT "mailto:test@example.org"
   VERSION "2026-10-06" =
 
-  IMPORTS StandardSymbologyScale;
+  IMPORTS StandardSymbology;
   IMPORTS Uebertragungsleitungen_Views;
 
-  SIGN BASKET Signs ~ StandardSymbologyScale.ScaledSigns
+  !! Display scale denominator, provided by the drawing system at run time
+  !! (reference manual 3.11 and 3.16): the rules below compare it in their WHERE.
+  PARAMETER
+    ScaleDenominator : 1 .. 1000000000;
+
+  SIGN BASKET Signs ~ StandardSymbology.StandardSigns
     OBJECTS OF SurfaceSign: CorridorFestsetzung, KorridorZwischenergebnis, GebietFestsetzung;
     OBJECTS OF PolylineSign: LeitungAufhebung;
 
@@ -32,38 +37,34 @@ MODEL Uebertragungsleitungen_Symbology (en)
     GRAPHIC PlanningMeasure_Graphics
       BASED ON Uebertragungsleitungen_Views.Views.planningmeasure_flaechen =
 
-      CorridorFestsetzungRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "mt2") AND (coord_id == 1) (
+      CorridorFestsetzungRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "mt2") AND (coord_id == 1) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {CorridorFestsetzung};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 1;
-          MaxScaleDenominator := 500000);
+          Priority := 1);
 
-      KorridorZwischenergebnisRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "mt2") AND (coord_id == 2) (
+      KorridorZwischenergebnisRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "mt2") AND (coord_id == 2) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {KorridorZwischenergebnis};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 2;
-          MaxScaleDenominator := 500000);
+          Priority := 2);
 
-      GebietFestsetzungRule OF StandardSymbologyScale.ScaledSigns.SurfaceSign:
-        WHERE (type_id == "mt3") AND (coord_id == 1) (
+      GebietFestsetzungRule OF StandardSymbology.StandardSigns.SurfaceSign:
+        WHERE (type_id == "mt3") AND (coord_id == 1) AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {GebietFestsetzung};
           Geometry := surface -> Surfaces -> Surface;
-          Priority := 3;
-          MaxScaleDenominator := 500000);
+          Priority := 3);
 
     END PlanningMeasure_Graphics;
 
     GRAPHIC PlanningMeasure_Linien_Graphics
       BASED ON Uebertragungsleitungen_Views.Views.planningmeasure_linien =
 
-      LeitungAufhebungRule OF StandardSymbologyScale.ScaledSigns.PolylineSign:
-        WHERE type_id == "mt4" (
+      LeitungAufhebungRule OF StandardSymbology.StandardSigns.PolylineSign:
+        WHERE (type_id == "mt4") AND (PARAMETER ScaleDenominator < 500000) (
           Sign := {LeitungAufhebung};
           Geometry := line -> Lines -> Line;
-          Priority := 1;
-          MaxScaleDenominator := 500000);
+          Priority := 1);
 
     END PlanningMeasure_Linien_Graphics;
 

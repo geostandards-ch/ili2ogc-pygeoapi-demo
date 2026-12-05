@@ -10,7 +10,7 @@
      both, no fill (border-only). -->
 
 <ili:transfer xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS"
-  xmlns="http://www.interlis.ch/xtf/2.4/StandardSymbologyScale"
+  xmlns="http://www.interlis.ch/xtf/2.4/StandardSymbology"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ili:headersection>
     <ili:models>
@@ -21,7 +21,7 @@
   </ili:headersection>
 
   <ili:datasection>
-    <ScaledSigns ili:bid="Signs00000002">
+    <StandardSigns ili:bid="Signs00000002">
 
       <Color ili:tid="1">
         <Name>suel_festsetzung_red</Name>
@@ -157,6 +157,6 @@
           </PolylineSignLineStyleAssoc>
         </Style>
       </PolylineSign>
-    </ScaledSigns>
+    </StandardSigns>
   </ili:datasection>
 </ili:transfer>
